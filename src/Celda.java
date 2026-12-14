@@ -1,3 +1,5 @@
+import java.util.IllegalFormatCodePointException;
+
 /**
  * Clase Celda
  */
@@ -87,7 +89,7 @@ public class Celda {
         // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
         //Articulo articulo = getArticulo(numeroArticulo);
         if (getArticulo(numeroArticulo) == null){return false;}
-        return getArticulo(numeroArticulo).getId().equals(id);
+        return getArticulo(numeroArticulo).getId().equals(id.toUpperCase());
     }
 
     /**
@@ -119,7 +121,11 @@ public class Celda {
      */
     public boolean estaArticulo(String id) {
         // TODO: 56 - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba si el artículo con el id indicado existe
-
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            if (esArticulo(id, i)){
+                return true;
+            }
+        }
         return false;
     }
 
@@ -130,6 +136,13 @@ public class Celda {
      */
     public boolean insertarArticulo(Articulo articulo) {
         // TODO: 57 - Recorre con un bucle el número de artículos y si uno esta vacío asigna el artículo pasado como parámetro y devuelve true después de incrementar la cantidad de artículos, sino se inserta devuelve false
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            if (estaVacio(i)){
+                setArticulo(articulo, i);
+                cantidadArticulos++;
+                return true;
+            }
+        }
         return false;
     }
 
@@ -141,6 +154,13 @@ public class Celda {
      */
     public boolean sacarArticulo(String id) {
         // TODO: 58 - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y devuelve true después de decrementar la cantidad de artículos, si no se saca devuelve false
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            if (esArticulo(id, i)){
+                setArticulo(null, i);
+                cantidadArticulos--;
+                return true;
+            }
+        }
         return false;
     }
     // endregion
@@ -172,6 +192,18 @@ public class Celda {
      */
     public void pintar() {
         // TODO: 59 - Pinta la celda con el formato que se indica en los ejemplos del enunciado. Utiliza un bucle y el método getArticulo para acceder a cada artículo.
+        System.out.println("-".repeat(14));
+        for (int i = 1; i <= LIMITE_ARTICULOS ; i++) {
+            Articulo articulo = getArticulo(i);
+            String s;
+            if (articulo != null){
+                s = articulo.getId();
+            }else {
+                s = " ".repeat(10);
+            }
+        }
+        System.out.println("-".repeat(14));
+
     }
 
 }

@@ -42,9 +42,6 @@ public class Posicion {
     @Override
     public String toString() {
         // TODO: 43 - Devuelve una cadena con el número de balda y el número de celda, ej. balda 3 celda 2
-        return "Posicion{" +
-                "numeroBalda=" + numeroBalda +
-                ", numeroCelda=" + numeroCelda +
-                '}';
+        return "balda " + numeroBalda + " celda " + numeroCelda;
     }
 }

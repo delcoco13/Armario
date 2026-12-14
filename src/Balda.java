@@ -1,3 +1,5 @@
+import java.util.IllegalFormatCodePointException;
+
 public class Balda {
 
     // region constantes
@@ -57,7 +59,7 @@ public class Balda {
     public int getCantidadArticulos() {
         int n = 0;
         // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a cada celda con getCelda y el método getCantidadArticulos de celda.
-        for (int i = 0; i < LIMITE_CELDAS; i++) {
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
             Celda celda = getCelda(i);
             n += celda.getCantidadArticulos();
         }
@@ -71,6 +73,10 @@ public class Balda {
     public int getCapacidadArticulos() {
         int n = 0;
         // TODO: 64 - Contabiliza la capacidad de artículos que hay en una balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            n += celda.getCapacidadArticulos();
+        }
         return n;
     }
     // endregion
@@ -82,6 +88,12 @@ public class Balda {
      */
     public boolean haySitio() {
         // TODO: 65 - Devuelve si hay sitio en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.haySitio()){
+                return true;
+            }
+        }
         return false;
     }
 
@@ -92,6 +104,12 @@ public class Balda {
      */
     public int estaArticulo(String id) {
         // TODO: 66 - Devuelve si hay un artículo con el id indicado en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS ; i++) {
+            Celda celda = getCelda(i);
+            if (celda.estaArticulo(id)){
+                return i;
+            }
+        }
         return 0;
     }
 
