@@ -1,10 +1,12 @@
 import java.util.Scanner;
+import java.util.SortedMap;
 
 /**
  * Clase que contiene los métodos para mostrar el menú y leer datos por teclado.
  */
 public class Gui {
 
+    private static Scanner scanner = new Scanner(System.in);
     public static void mostrarMenu() {
         System.out.println("*****************************************");
         System.out.println("*       A   R   M   A   R   I   O       *");
@@ -25,7 +27,9 @@ public class Gui {
      */
     public static int leerOpcion() {
         // TODO: 11 - Muestra el mensaje que pide una opción y lee utilizando un scanner la opción.
-        return 0;
+        System.out.println("Elige una opcion [0-5]: ");
+        int opcion = Integer.parseInt(scanner.nextLine());
+        return opcion;
     }
 
     /**
@@ -35,7 +39,9 @@ public class Gui {
      */
     public static String leerIdArticulo() {
         // TODO: 12 - Muestra el mensaje que pide el id del artículo y lo lee de la entrada estándar.
-        return "";
+        System.out.println("Identificador del arituclo: ");
+        String id = scanner.nextLine();
+        return id;
     }
 
     /**
@@ -47,7 +53,18 @@ public class Gui {
      */
     public static Articulo leerArticulo() {
         // TODO: 13 - Lee el identificador, nombre y precio del artículo (los mensajes terminan alineados como en el ejemplo) y devuelve una instancia del artículo con esos valores.
-        return new Articulo();
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.printf("%30s: ", "Identificador del artículo");
+        String id = scanner.nextLine().trim();
+
+        System.out.printf("%30s: ", "Nombre del artículo");
+        String nombre = scanner.nextLine().trim();
+
+        System.out.printf("%30s: ", "Precio del artículo");
+        double precio = Double.parseDouble(scanner.nextLine().trim());
+
+        return new Articulo(id, nombre, precio);
     }
 
     /**
@@ -58,7 +75,13 @@ public class Gui {
      */
     public static Posicion leerPosicion() {
         // TODO: 14 - Lee el número de balda y celda y devuelve una instancia de la posición con esos valores.
-        return new Posicion();
+        System.out.printf("Numero de balda: ");
+        int numBalda = Integer.parseInt(scanner.nextLine());
+
+        System.out.printf("Numero de celda: ");
+        int numCelda = Integer.parseInt(scanner.nextLine());
+
+        return new Posicion(numBalda, numCelda);
     }
 
     /**
@@ -70,7 +93,9 @@ public class Gui {
      */
     public static boolean leerConfirmacion(String txt, String iniConfirmacion) {
         // TODO: 15 - Muestra un mensaje con el texto txt y lee de la entrada estándar la respuesta. Si empieza por iniConfirmacion en mayúsculas o minúsculas devuelve true.
-        return true;
-    }
+        System.out.println(txt);
+        String mensaje = scanner.nextLine();
 
+        return mensaje.toUpperCase().startsWith(iniConfirmacion.toUpperCase());
+    }
 }

@@ -33,6 +33,20 @@ public class Celda {
      */
     public void setArticulo(Articulo articulo, int numeroArticulo) {
         // TODO: 51 - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como parámetro (utiliza switch)
+        switch (numeroArticulo){
+            case 1:
+                articulo1 = articulo;
+                break;
+            case 2:
+                articulo2 = articulo;
+                break;
+            case 3:
+                articulo3 = articulo;
+                break;
+            case 4:
+                articulo4 = articulo;
+                break;
+        }
     }
 
     /**
@@ -42,6 +56,13 @@ public class Celda {
      */
     public Articulo getArticulo(int numeroArticulo) {
         // TODO: 52 - Devuelve la referencia al atributo artículo que hace referencia el parámetro (utiliza switch)
+        switch (numeroArticulo){
+            case 1: return articulo1;
+            case 2: return articulo2;
+            case 3: return articulo3;
+            case 4: return articulo4;
+
+        }
         return null;
     }
 
@@ -64,7 +85,9 @@ public class Celda {
      */
     private boolean esArticulo(String id, int numeroArticulo) {
         // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
-        return false;
+        //Articulo articulo = getArticulo(numeroArticulo);
+        if (getArticulo(numeroArticulo) == null){return false;}
+        return getArticulo(numeroArticulo).getId().equals(id);
     }
 
     /**
@@ -74,7 +97,7 @@ public class Celda {
      */
     private boolean estaVacio(int numeroArticulo) {
         // TODO: 54 - Si el atributo artículo al que hace referencia el parámetro exist (utiliza getArticulo)
-        return true;
+        return getArticulo(numeroArticulo) == null;
     }
     // endregion
 
@@ -86,7 +109,7 @@ public class Celda {
      */
     public boolean haySitio() {
         // TODO: 55 - Si hay sitio en la celda
-        return true;
+        return cantidadArticulos < LIMITE_ARTICULOS;
     }
 
     /**
@@ -96,6 +119,7 @@ public class Celda {
      */
     public boolean estaArticulo(String id) {
         // TODO: 56 - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba si el artículo con el id indicado existe
+
         return false;
     }
 

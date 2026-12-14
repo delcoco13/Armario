@@ -13,13 +13,19 @@ public class Balda {
     // endregion
 
     // region constructores
-
     /**
      *  Constructor
      */
-    public Balda() {
         // TODO: 61 - Inicializa los atributos
+
+    public Balda() {
+        celda1 = new Celda();
+        celda2 = new Celda();
+        celda3 = new Celda();
+        celda4 = new Celda();
+        celda5 = new Celda();
     }
+
     // endregion
 
     // region getter y setter
@@ -34,6 +40,13 @@ public class Balda {
      */
     public Celda getCelda(int numeroCelda) {
         // TODO: 62 - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
+        switch (numeroCelda){
+            case 1 : return celda1;
+            case 2 : return celda2;
+            case 3 : return  celda3;
+            case 4 : return celda4;
+            case 5 : return celda5;
+        }
         return null;
     }
 
@@ -44,6 +57,10 @@ public class Balda {
     public int getCantidadArticulos() {
         int n = 0;
         // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a cada celda con getCelda y el método getCantidadArticulos de celda.
+        for (int i = 0; i < LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            n += celda.getCantidadArticulos();
+        }
         return n;
     }
 
